@@ -2,17 +2,23 @@
    VARIABLES Y ESTILOS GLOBALES
    ====================================================================== */
 :root {
-    /* Paleta de Colores Amarilla Extendida */
-    --color-primary: #FFD700;        /* Amarillo Dorado Vibrante */
-    --color-secondary: #FFEB3B;      /* Amarillo Brillante */
-    --color-accent: #FFF176;         /* Amarillo Claro */
-    --color-warning: #FF8F00;        /* Naranja Amarillento */
-    --color-light-yellow: #FFFDE7;   /* Amarillo Muy Claro */
-    --color-medium-yellow: #FFF59D;  /* Amarillo Medio */
-    --color-dark-yellow: #F57F17;    /* Amarillo Oscuro */
-    --color-dark: #333333;           /* Gris Oscuro (para texto) */
-    --color-text-light: #ffffff;     /* Blanco */
-    --color-background: #FFFEF7;     /* Fondo con tinte amarillo */
+    /* Paleta de Colores Refinada */
+    --color-primary: #FFD700;        /* Amarillo Dorado UDG */
+    --color-primary-dark: #E6C200;
+    --color-secondary: #2C3E50;      /* Azul Oscuro para contraste */
+    --color-accent: #3498DB;         /* Azul para enlaces/botones */
+    --color-success: #27AE60;
+    --color-warning: #F39C12;
+    --color-danger: #E74C3C;
+    --color-background: #F8F9FA;     /* Gris muy claro para fondo */
+    --color-card-bg: #FFFFFF;
+    --color-text: #2D3436;
+    --color-text-muted: #636E72;
+    --border-radius: 12px;
+    --shadow-sm: 0 2px 4px rgba(0,0,0,0.05);
+    --shadow-md: 0 4px 12px rgba(0,0,0,0.1);
+    --shadow-lg: 0 10px 25px rgba(0,0,0,0.1);
+    --transition: all 0.3s ease;
 }
 
 * {
@@ -22,10 +28,10 @@
 }
 
 body {
-    font-family: 'Arial', 'Helvetica Neue', Helvetica, sans-serif;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     line-height: 1.6;
-    color: var(--color-dark);
-    background: linear-gradient(135deg, var(--color-background) 0%, var(--color-light-yellow) 100%);
+    color: var(--color-text);
+    background-color: var(--color-background);
     min-height: 100vh;
 }
 
@@ -33,256 +39,250 @@ body {
    ENCABEZADO Y NAVEGACIÓN
    ====================================================================== */
 .header {
-    /* Fondo degradado amarillo dramático */
-    background: linear-gradient(45deg, var(--color-primary) 0%, var(--color-dark-yellow) 50%, var(--color-warning) 100%);
-    color: var(--color-dark);
-    padding: 40px 20px;
+    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+    color: var(--color-secondary);
+    padding: 80px 20px;
     text-align: center;
-    box-shadow: 0 4px 20px rgba(255, 215, 0, 0.4);
     position: relative;
     overflow: hidden;
-}
-
-.header::before {
-    content: '';
-    position: absolute;
-    top: -50%;
-    left: -50%;
-    width: 200%;
-    height: 200%;
-    background: repeating-linear-gradient(
-        45deg,
-        transparent,
-        transparent 10px,
-        rgba(255, 255, 255, 0.1) 10px,
-        rgba(255, 255, 255, 0.1) 20px
-    );
-    animation: shimmer 3s infinite;
-    pointer-events: none;
-}
-
-@keyframes shimmer {
-    0% { transform: translateX(-100%) translateY(-100%); }
-    100% { transform: translateX(100%) translateY(100%); }
+    border-bottom: 4px solid var(--color-secondary);
 }
 
 .header h1 {
-    font-size: 2.2em;
-    margin-bottom: 10px;
-    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
-    position: relative;
-    z-index: 1;
+    font-size: 3.2em;
+    font-weight: 800;
+    margin-bottom: 20px;
+    letter-spacing: -1px;
+    line-height: 1.1;
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
+    overflow-wrap: break-word;
+    transition: font-size 0.3s ease;
+}
+
+.header p {
+    font-size: 1.25em;
+    max-width: 700px;
+    margin: 0 auto;
+    opacity: 0.9;
+    font-weight: 500;
+    padding: 0 20px;
+}
+
+.nav {
+    background: rgba(44, 62, 80, 0.95);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    padding: 10px 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+    border-bottom: 1px solid rgba(255, 215, 0, 0.3);
+}
+
+.nav a {
+    color: rgba(255, 255, 255, 0.8);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.85em;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 10px 20px;
+    border-radius: 30px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    border: 1px solid transparent;
+}
+
+.nav a:hover {
+    color: var(--color-primary);
+    background: rgba(255, 215, 0, 0.1);
+    border-color: rgba(255, 215, 0, 0.2);
+    transform: translateY(-1px);
+}
+
+.nav a:active {
+    transform: translateY(0);
 }
 
 /* Logos del encabezado (marcas del proyecto) */
 .header .brand-logo {
     display: inline-block;
     vertical-align: middle;
-    margin: 0 46px 24px 46px; 
-    width: auto; /* respetar atributo width/height si se mantiene, pero forzar un máximo */
-    max-width: 120px;
+    margin: 0 20px 30px 20px; 
+    max-width: 140px;
     height: auto;
-}
-
-@media (max-width: 768px) {
-    .header {
-        padding: 20px 10px;
-    }
-    .header .brand-logo {
-        max-width: 72px;
-        margin: 8px;
-    }
-    .header h1 { font-size: 1.4em; }
 }
 
 /* Regla unificada para todos los logos usados en tarjetas y listas */
 .logo {
-    width: 72px;              /* tamaño base consistente */
-    height: 72px;             /* cuadrado para mantener uniformidad */
+    width: 72px;
+    height: 72px;
     max-width: 100%;
-    object-fit: contain;      /* conservar proporción interna */
+    object-fit: contain;
     display: inline-block;
     margin-bottom: 12px;
     border-radius: 10px;
     background: rgba(255,255,255,0.95);
-    padding: 6px;            /* espacio interior para logos que toquen bordes */
+    padding: 6px;
     box-shadow: 0 2px 8px rgba(0,0,0,0.08);
 }
 
-.nav {
-    background: linear-gradient(90deg, var(--color-secondary) 0%, var(--color-primary) 50%, var(--color-secondary) 100%);
-    box-shadow: 0 4px 15px rgba(255, 235, 59, 0.5);
-    display: flex;
-    justify-content: center;
-    padding: 15px 0;
-    border-top: 3px solid var(--color-warning);
-    border-bottom: 3px solid var(--color-warning);
-}
-
-.nav a {
-    color: var(--color-dark);
-    text-decoration: none;
-    padding: 12px 25px;
-    margin: 0 5px;
-    font-weight: bold;
-    border-radius: 25px;
-    background: rgba(255, 255, 255, 0.8);
-    border: 2px solid transparent;
-    transition: all 0.3s ease;
-    box-shadow: 0 2px 10px rgba(255, 193, 7, 0.3);
-}
-
-.nav a:hover {
-    color: var(--color-dark);
-    background: var(--color-accent);
-    border: 2px solid var(--color-warning);
-    transform: translateY(-2px);
-    box-shadow: 0 4px 15px rgba(255, 193, 7, 0.6);
-}
 
 /* ======================================================================
    SECCIONES GENERALES
    ====================================================================== */
 section {
-    padding: 40px 20px;
+    padding: 60px 20px;
     max-width: 1200px;
-    margin: 0 auto;
-    position: relative;
-    border-radius: 20px;
-    margin-bottom: 20px;
-    background: linear-gradient(135deg, rgba(255, 253, 231, 0.5), rgba(255, 255, 255, 0.8));
-    border: 2px solid var(--color-accent);
-    box-shadow: 0 4px 15px rgba(255, 215, 0, 0.2);
-}
-
-section::before {
-    content: '';
-    position: absolute;
-    top: -5px;
-    left: -5px;
-    right: -5px;
-    bottom: -5px;
-    background: linear-gradient(45deg, var(--color-primary), var(--color-secondary), var(--color-warning), var(--color-primary));
-    border-radius: 25px;
-    z-index: -1;
-    opacity: 0.7;
+    margin: 40px auto;
+    background: var(--color-card-bg);
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-md);
 }
 
 section h2 {
-    font-size: 1.8em;
-    color: var(--color-dark);
-    background: linear-gradient(45deg, var(--color-primary), var(--color-secondary));
-    padding: 15px 25px;
-    border-radius: 15px;
-    margin-bottom: 30px;
+    font-size: 2em;
+    color: var(--color-secondary);
+    margin-bottom: 40px;
     text-align: center;
-    box-shadow: 0 4px 15px rgba(255, 215, 0, 0.4);
-    border: 3px solid var(--color-warning);
     position: relative;
-}
-
-section h2::before {
-    content: '';
-    margin-right: 0;
-    font-size: 1.2em;
+    padding-bottom: 15px;
 }
 
 section h2::after {
     content: '';
-    margin-left: 0;
-    font-size: 1.2em;
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 4px;
+    background: var(--color-primary);
+    border-radius: 2px;
 }
 
 /* ======================================================================
    SECCIÓN DE TARJETAS (Productividad)
    ====================================================================== */
 .section-cards {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
 }
 
 .title-card {
-    grid-column: 1 / -1; /* Ocupa todo el ancho disponible */
     text-align: center;
-    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 50%, var(--color-warning) 100%);
-    border: 4px solid var(--color-dark-yellow);
-    padding: 30px;
-    margin-bottom: 10px;
+    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+    padding: 40px;
+    border-radius: var(--border-radius);
+    color: var(--color-secondary);
 }
 
 .title-card h2 {
-    margin: 0 0 15px 0;
-    padding: 0;
-    background: none;
+    margin-bottom: 10px;
+    font-size: 2.2em;
     border: none;
-    box-shadow: none;
-    font-size: 2.5em;
-    color: var(--color-dark);
-    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    padding: 0;
 }
 
-.title-card h2::before,
 .title-card h2::after {
-    content: none; /* Quita las estrellas del CSS general */
+    display: none;
 }
 
 .title-card p {
-    font-size: 1.2em;
-    color: var(--color-dark);
-    font-weight: bold;
-    margin: 0;
-    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+    font-size: 1.1em;
+    opacity: 0.9;
 }
 
-/* Centrar las tarjetas principales de productividad */
-.section-cards .card:not(.title-card) {
-    margin: 0 auto;
-    max-width: 450px;
-}
-
-/* Layout especial para las tarjetas principales */
-.section-cards {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
+.cards-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
     gap: 30px;
-}
-
-.section-cards .card:not(.title-card) {
     width: 100%;
-    max-width: 500px;
-}
-
-/* Para pantallas más grandes, mostrar las tarjetas lado a lado centradas */
-@media (min-width: 768px) {
-    .section-cards {
-        display: grid;
-        grid-template-columns: 1fr;
-        gap: 30px;
-        justify-items: center;
-    }
-    
-    .title-card {
-        grid-column: 1;
-        width: 100%;
-        max-width: 1000px;
-    }
-    
-    .cards-container {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
-        gap: 30px;
-        width: 100%;
-        max-width: 1000px;
-        justify-items: center;
-    }
 }
 
 .card {
-    background: linear-gradient(135deg, var(--color-light-yellow) 0%, #ffffff 50%, var(--color-light-yellow) 100%);
-    border: 5px solid var(--color-primary);
-    border-radius: 20px;
+    background: var(--color-card-bg);
+    border: 1px solid rgba(0,0,0,0.05);
+    border-radius: var(--border-radius);
+    padding: 30px;
+    transition: var(--transition);
+    display: flex;
+    flex-direction: column;
+    box-shadow: var(--shadow-sm);
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-lg);
+}
+
+.card .logo {
+    width: 64px;
+    height: 64px;
+    margin-bottom: 20px;
+    object-fit: contain;
+}
+
+.card h3 {
+    font-size: 1.4em;
+    margin-bottom: 15px;
+    color: var(--color-secondary);
+}
+
+.card p {
+    color: var(--color-text-muted);
+    margin-bottom: 20px;
+    font-size: 0.95em;
+}
+
+.card ul {
+    list-style: none;
+    margin-bottom: 25px;
+    flex-grow: 1;
+}
+
+.card ul li {
+    margin-bottom: 10px;
+    font-size: 0.9em;
+    position: relative;
+    padding-left: 20px;
+}
+
+.card ul li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--color-primary-dark);
+    font-weight: bold;
+}
+
+.button {
+    display: inline-block;
+    padding: 12px 24px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    text-align: center;
+    transition: var(--transition);
+    cursor: pointer;
+    border: none;
+}
+
+.button.primary {
+    background: var(--color-primary);
+    color: var(--color-secondary);
+}
+
+.button.primary:hover {
+    background: var(--color-primary-dark);
+    transform: scale(1.02);
+}
     padding: 25px;
     box-shadow: 0 8px 25px rgba(255, 215, 0, 0.3);
     transition: all 0.3s ease;
@@ -599,261 +599,115 @@ section h2::after {
 /* ======================================================================
    SECCIÓN DE TABLA (Especializado)
    ====================================================================== */
-/* Barras de desplazamiento horizontal removidas para mejor experiencia visual */
-
 #filterInput {
     width: 100%;
-    padding: 15px 20px;
+    padding: 16px 24px;
     font-size: 1.1em;
-    border: 3px solid var(--color-primary);
-    border-radius: 25px;
-    margin-bottom: 20px;
-    background: linear-gradient(135deg, var(--color-light-yellow), #ffffff);
-    box-shadow: 0 4px 15px rgba(255, 215, 0, 0.3);
-    transition: all 0.3s ease;
+    border: 2px solid #E0E0E0;
+    border-radius: 30px;
+    margin-bottom: 30px;
+    background: white;
+    box-shadow: var(--shadow-sm);
+    transition: var(--transition);
 }
 
 #filterInput:focus {
     outline: none;
-    border-color: var(--color-warning);
-    box-shadow: 0 6px 20px rgba(255, 215, 0, 0.5);
-    background: linear-gradient(135deg, var(--color-accent), #ffffff);
+    border-color: var(--color-primary);
+    box-shadow: var(--shadow-md);
 }
 
 #softwareTable {
     width: 100%;
-    border-collapse: collapse;
+    border-collapse: separate;
+    border-spacing: 0;
     margin-bottom: 20px;
-}
-
-/* Evitar overflow horizontal: permitir que las celdas hagan wrap y usar layout fijo */
-#softwareTable {
-    table-layout: fixed; /* distribuye el ancho entre columnas */
-    width: 100%;
-    overflow: visible;
-}
-
-#softwareTable th, #softwareTable td {
-    white-space: normal; /* permitir salto de línea dentro de celdas */
-    word-break: break-word; /* romper palabras largas para evitar overflow */
-}
-
-/* Forzar que botones en celdas no forcen ancho */
-.software-row .expand-button,
-.details-button {
-    white-space: normal;
-    word-break: break-word;
-    display: inline-block;
+    table-layout: fixed;
 }
 
 #softwareTable thead {
-    background: linear-gradient(45deg, var(--color-primary), var(--color-warning));
-    color: var(--color-dark);
-    font-weight: bold;
+    background: var(--color-secondary);
+    color: white;
 }
 
-#softwareTable th, #softwareTable td {
-    padding: 15px;
+#softwareTable th {
+    padding: 18px 15px;
     text-align: left;
-    border-bottom: 2px solid var(--color-accent);
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.85em;
+    letter-spacing: 0.5px;
+}
+
+#softwareTable th:first-child { border-radius: 8px 0 0 0; }
+#softwareTable th:last-child { border-radius: 0 8px 0 0; }
+
+#softwareTable td {
+    padding: 16px 15px;
+    border-bottom: 1px solid #EEE;
+    vertical-align: middle;
 }
 
 #softwareTable tbody tr {
-    background: linear-gradient(135deg, var(--color-light-yellow), #ffffff);
-    transition: all 0.3s ease;
+    background: white;
+    transition: var(--transition);
 }
 
-#softwareTable tbody tr:hover {
-    background: linear-gradient(135deg, var(--color-accent), var(--color-medium-yellow));
-    transform: scale(1.01);
-    box-shadow: 0 4px 15px rgba(255, 215, 0, 0.3);
+#softwareTable tbody tr:not(.details-row):hover {
+    background: #F8F9FA;
 }
 
-#softwareTable td a {
-    color: var(--color-dark-yellow);
-    font-weight: bold;
-    text-decoration: none;
-    padding: 8px 15px;
-    background: linear-gradient(45deg, var(--color-primary), var(--color-secondary));
-    border-radius: 20px;
-    border: 2px solid var(--color-warning);
-    box-shadow: 0 2px 10px rgba(255, 215, 0, 0.3);
-    transition: all 0.3s ease;
-}
-
-#softwareTable td a:hover {
-    background: linear-gradient(45deg, var(--color-warning), var(--color-primary));
-    transform: scale(1.05);
-    box-shadow: 0 4px 15px rgba(255, 215, 0, 0.5);
-}
-
-/* Estilos para información detallada de software */
-.software-details {
-    margin-top: 10px;
-    padding: 15px;
-    background: linear-gradient(135deg, var(--color-light-yellow), #ffffff);
-    border-radius: 10px;
-    border: 2px solid var(--color-accent);
-    font-size: 0.9em;
-}
-
-.software-details p {
-    margin: 8px 0;
-    color: var(--color-dark);
-}
-
-.software-details strong {
-    color: var(--color-dark-yellow);
-}
-
-.support-list {
-    list-style: none;
-    padding-left: 0;
-    margin: 10px 0;
-}
-
-.support-list li {
-    background: rgba(255, 215, 0, 0.1);
-    padding: 8px 12px;
-    margin: 5px 0;
-    border-radius: 8px;
-    border-left: 4px solid var(--color-primary);
-}
-
-.support-list a {
-    color: var(--color-dark-yellow);
-    text-decoration: none;
-    font-weight: bold;
-}
-
-.support-list a:hover {
-    color: var(--color-warning);
-    text-decoration: underline;
-}
-
-.instructions-links {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-}
-
-.download-link {
-    display: inline-block;
-    padding: 8px 12px;
-    background: linear-gradient(45deg, var(--color-accent), var(--color-secondary));
-    color: var(--color-dark);
-    text-decoration: none;
-    border-radius: 15px;
-    border: 2px solid var(--color-primary);
-    font-size: 0.9em;
-    font-weight: bold;
-    transition: all 0.3s ease;
-    text-align: center;
-}
-
-/* ======================================================================
-   FILAS EXPANDIBLES EN LA TABLA
-   ====================================================================== */
 .expand-button {
-    background: linear-gradient(45deg, var(--color-primary), var(--color-secondary));
-    color: var(--color-dark);
-    border: 2px solid var(--color-warning);
-    padding: 10px 15px;
-    border-radius: 20px;
+    background: var(--color-primary);
+    color: var(--color-secondary);
+    border: none;
+    padding: 8px 16px;
+    border-radius: 6px;
     cursor: pointer;
-    font-weight: bold;
-    box-shadow: 0 4px 15px rgba(255, 215, 0, 0.4);
-    transition: all 0.3s ease;
-    font-size: 0.9em;
+    font-weight: 600;
+    font-size: 0.85em;
+    transition: var(--transition);
 }
 
 .expand-button:hover {
-    background: linear-gradient(45deg, var(--color-warning), var(--color-primary));
-    transform: scale(1.05);
-    box-shadow: 0 6px 20px rgba(255, 215, 0, 0.6);
-}
-
-.expand-button.expanded {
-    background: linear-gradient(45deg, var(--color-warning), var(--color-dark-yellow));
+    background: var(--color-primary-dark);
 }
 
 .details-row {
-    background: linear-gradient(135deg, var(--color-light-yellow) 0%, #ffffff 50%, var(--color-accent) 100%);
-    transition: all 0.4s ease;
-}
-
-.details-row.show {
-    animation: expandDown 0.4s ease-out;
-}
-
-@keyframes expandDown {
-    from {
-        opacity: 0;
-        transform: translateY(-20px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+    background: #FDFDFD;
 }
 
 .expanded-details {
-    box-sizing: border-box;
-    width: 100%;               /* ocupar todo el ancho del TD */
-    padding: 22px 24px;       /* padding interno consistente */
-    border: 3px solid var(--color-primary);
-    border-radius: 12px;
-    margin: 0;                /* quitar márgenes que desplazaban el contenido a la derecha */
-    box-shadow: 0 8px 25px rgba(255, 215, 0, 0.3);
-}
-
-/* Asegurar que la celda que contiene la fila de detalles no añada padding extra */
-.details-row td {
-    padding: 0;
-}
-
-.details-header {
-    background: linear-gradient(45deg, var(--color-primary), var(--color-secondary));
-    padding: 15px 20px;
-    border-radius: 12px;
-    margin-bottom: 20px;
-    text-align: center;
-}
-
-.details-header h3 {
-    margin: 0;
-    color: var(--color-dark);
-    font-size: 1.5em;
-    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+    padding: 30px;
+    background: #F8F9FA;
+    border: 1px solid #EEE;
+    border-radius: 8px;
+    margin: 10px;
 }
 
 .details-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 24px; /* un poco más de espacio entre secciones */
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
 }
 
 .detail-section {
-    background: rgba(255, 255, 255, 0.9);
+    background: white;
     padding: 20px;
-    border-radius: 12px;
-    border-left: 5px solid var(--color-primary);
-    box-shadow: 0 4px 15px rgba(255, 215, 0, 0.2);
-    min-height: 80px; /* para evitar bloques demasiado cortos */
+    border-radius: 8px;
+    box-shadow: var(--shadow-sm);
+    border-top: 3px solid var(--color-primary);
 }
 
 .detail-section h4 {
-    color: var(--color-dark-yellow);
-    margin: 0 0 12px 0;
-    font-size: 1.2em;
-    border-bottom: 2px solid var(--color-accent);
-    padding-bottom: 8px;
+    color: var(--color-secondary);
+    margin-bottom: 12px;
+    font-size: 1.1em;
 }
 
 .detail-section p {
-    color: var(--color-dark);
-    margin: 10px 0;
-    line-height: 1.6;
+    font-size: 0.9em;
+    color: var(--color-text-muted);
 }
 
 .support-contacts {
@@ -1286,96 +1140,75 @@ section h2::after {
    ====================================================================== */
 .section-faq details {
     margin-bottom: 15px;
-    border: 3px solid var(--color-primary);
-    border-radius: 15px;
-    overflow: hidden;
-    box-shadow: 0 4px 15px rgba(255, 215, 0, 0.3);
+    background: white;
+    border-radius: 8px;
+    box-shadow: var(--shadow-sm);
+    border: 1px solid #EEE;
+    transition: var(--transition);
 }
 
 .section-faq summary {
-    font-weight: bold;
     padding: 20px;
+    font-weight: 600;
     cursor: pointer;
-    background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
-    color: var(--color-dark);
-    outline: none;
-    transition: all 0.3s ease;
-    position: relative;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
 }
 
-.section-faq summary::before {
-    content: '❓';
-    margin-right: 10px;
-    font-size: 1.2em;
+.section-faq summary::-webkit-details-marker {
+    display: none;
 }
 
-.section-faq summary:hover {
-    background: linear-gradient(135deg, var(--color-secondary), var(--color-warning));
-    transform: scale(1.02);
+.section-faq summary::after {
+    content: '+';
+    font-size: 1.5em;
+    color: var(--color-primary-dark);
 }
 
-.section-faq details[open] summary {
-    background: linear-gradient(135deg, var(--color-warning), var(--color-primary));
+.section-faq details[open] summary::after {
+    content: '−';
 }
 
 .section-faq details p {
-    padding: 20px;
-    background: linear-gradient(135deg, var(--color-light-yellow), #ffffff);
-    margin: 0;
+    padding: 0 20px 20px;
+    color: var(--color-text-muted);
+    font-size: 0.95em;
+}
+
+.faq-contact {
+    text-align: center;
+    margin-bottom: 30px;
+    color: var(--color-text-muted);
+}
+
+.faq-contact a {
+    color: var(--color-accent);
+    text-decoration: none;
+    font-weight: 600;
 }
 
 /* ======================================================================
    PIE DE PÁGINA
    ====================================================================== */
 footer {
-    background: linear-gradient(45deg, var(--color-dark) 0%, var(--color-warning) 50%, var(--color-dark) 100%);
-    color: var(--color-text-light);
+    background: var(--color-secondary);
+    color: white;
     text-align: center;
-    padding: 30px 20px;
-    font-size: 0.9em;
-    border-top: 5px solid var(--color-primary);
-    box-shadow: 0 -4px 15px rgba(255, 215, 0, 0.3);
-    position: relative;
+    padding: 60px 20px;
+    font-size: 0.95em;
+    margin-top: 60px;
 }
 
-footer::before {
-    content: '';
-    display: none;
+footer p {
+    opacity: 0.7;
+    margin-bottom: 10px;
 }
 
-/* ======================================================================
-   RESPONSIVE DESIGN (Móviles)
-   ====================================================================== */
-/* (Las media queries responsivas se mantienen igual) */
 /* ======================================================================
    ELEMENTOS DECORATIVOS ADICIONALES
    ====================================================================== */
-
-/* Efecto de partículas amarillas en el fondo */
-body::after {
-    content: '';
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-image: 
-        radial-gradient(circle at 20% 20%, var(--color-accent) 2px, transparent 2px),
-        radial-gradient(circle at 80% 80%, var(--color-primary) 1px, transparent 1px),
-        radial-gradient(circle at 40% 60%, var(--color-secondary) 1.5px, transparent 1.5px);
-    background-size: 50px 50px, 30px 30px, 70px 70px;
-    animation: float 20s infinite linear;
-    pointer-events: none;
-    opacity: 0.1;
-    z-index: -2;
-}
-
-@keyframes float {
-    0% { transform: translateY(0px) translateX(0px); }
-    33% { transform: translateY(-10px) translateX(5px); }
-    66% { transform: translateY(-5px) translateX(-5px); }
-    100% { transform: translateY(0px) translateX(0px); }
-}
 
 /* Estilo especial para elementos con foco */
 *:focus {
@@ -1383,145 +1216,109 @@ body::after {
     outline-offset: 2px;
 }
 
-/* Clase para elementos que brillan */
-.glow {
-    animation: glow 2s ease-in-out infinite alternate;
-}
-
-@keyframes glow {
-    from { box-shadow: 0 0 10px var(--color-primary); }
-    to { box-shadow: 0 0 20px var(--color-warning), 0 0 30px var(--color-primary); }
-}
-
 /* ======================================================================
    BENEFICIOS POR TIEMPO LIMITADO
    ====================================================================== */
 .limited-time-section {
-    padding: 60px 20px;
-    background: linear-gradient(135deg, 
-        var(--color-primary) 0%, 
-        var(--color-accent) 50%, 
-        var(--color-secondary) 100%);
-    position: relative;
-    overflow: hidden;
-}
-
-.limited-time-section::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: -100%;
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(90deg, 
-        transparent, 
-        rgba(255, 255, 255, 0.3), 
-        transparent);
-    animation: shimmer-limited 3s infinite;
-}
-
-@keyframes shimmer-limited {
-    0% { left: -100%; }
-    100% { left: 100%; }
+    padding: 80px 20px;
+    background: #FFF9E6;
+    border-radius: var(--border-radius);
+    margin: 40px auto;
 }
 
 .limited-time-banner {
     text-align: center;
-    margin-bottom: 40px;
-    position: relative;
-    z-index: 2;
+    margin-bottom: 50px;
 }
 
 .timer-animation {
-    font-size: 3em;
-    display: inline-block;
-    animation: pulse-timer 2s infinite;
-    margin-bottom: 10px;
-}
-
-@keyframes pulse-timer {
-    0%, 100% { transform: scale(1); }
-    50% { transform: scale(1.2); }
+    font-size: 3.5em;
+    margin-bottom: 15px;
 }
 
 .limited-time-banner h2 {
-    color: var(--color-dark);
+    color: var(--color-secondary);
     font-size: 2.5em;
-    margin: 10px 0;
-    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
-}
-
-.countdown-text {
-    font-size: 1.2em;
-    color: var(--color-dark);
-    font-weight: 600;
-    margin: 0;
+    margin-bottom: 10px;
 }
 
 .limited-offers-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
     gap: 30px;
-    max-width: 1200px;
-    margin: 0 auto;
-    position: relative;
-    z-index: 2;
 }
 
 .limited-offer-card {
-    background: rgba(255, 255, 255, 0.95);
-    border-radius: 20px;
-    padding: 30px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
-    transition: all 0.3s ease;
+    background: white;
+    border-radius: var(--border-radius);
+    padding: 35px;
+    box-shadow: var(--shadow-md);
+    transition: var(--transition);
     position: relative;
-    overflow: hidden;
-    border: 3px solid transparent;
+    border: 1px solid rgba(0,0,0,0.05);
 }
 
 .limited-offer-card:hover {
-    transform: translateY(-8px);
-    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
-}
-
-.limited-offer-card.urgent {
-    border-color: #ff4757;
-    animation: urgent-pulse 2s infinite;
-}
-
-.limited-offer-card.moderate {
-    border-color: #ffa502;
-}
-
-.limited-offer-card.standard {
-    border-color: var(--color-primary);
-}
-
-@keyframes urgent-pulse {
-    0%, 100% { box-shadow: 0 10px 30px rgba(255, 71, 87, 0.3); }
-    50% { box-shadow: 0 10px 30px rgba(255, 71, 87, 0.6); }
+    transform: translateY(-10px);
+    box-shadow: var(--shadow-lg);
 }
 
 .urgency-badge {
     position: absolute;
-    top: -10px;
+    top: 20px;
     right: 20px;
-    background: #ff4757;
+    background: var(--color-danger);
     color: white;
-    padding: 8px 16px;
+    padding: 6px 14px;
     border-radius: 20px;
-    font-size: 0.8em;
-    font-weight: bold;
-    transform: rotate(5deg);
-    box-shadow: 0 4px 10px rgba(255, 71, 87, 0.3);
+    font-size: 0.75em;
+    font-weight: 700;
+    text-transform: uppercase;
 }
 
 .limited-offer-card.moderate .urgency-badge {
-    background: #ffa502;
+    background: var(--color-warning);
 }
 
 .limited-offer-card.standard .urgency-badge {
-    background: var(--color-dark-yellow);
+    background: var(--color-accent);
+}
+
+.offer-icon {
+    font-size: 2.5em;
+    margin-bottom: 20px;
+}
+
+.offer-description {
+    color: var(--color-text-muted);
+    margin-bottom: 20px;
+    font-size: 0.95em;
+}
+
+.offer-details {
+    background: #F8F9FA;
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 25px;
+}
+
+.original-price {
+    text-decoration: line-through;
+    color: #999;
+    font-size: 0.85em;
+}
+
+.discount-price {
+    color: var(--color-danger);
+    font-weight: 700;
+    font-size: 1.2em;
+    margin-bottom: 10px;
+}
+
+.expiry-date {
+    font-size: 0.85em;
+    color: var(--color-text-muted);
+    font-style: italic;
 }
 
 .offer-icon {
@@ -1727,159 +1524,146 @@ body::after {
    RESPONSIVE DESIGN (Móviles)
    ====================================================================== */
 @media (max-width: 768px) {
+    .header {
+        padding: 50px 20px;
+    }
+
     .header h1 {
         font-size: 1.8em;
+        margin-bottom: 15px;
+    }
+
+    @media (max-width: 480px) {
+        .header h1 {
+            font-size: 1.5em;
+        }
+    }
+
+    .header p {
+        font-size: 1em;
+        line-height: 1.4;
     }
 
     .nav {
-        flex-direction: column;
-        padding: 10px 0;
+        overflow-x: auto;
+        justify-content: flex-start;
+        padding: 8px 15px;
+        gap: 10px;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+    }
+
+    .nav::-webkit-scrollbar {
+        display: none;
     }
 
     .nav a {
-        margin: 5px 10px;
-        border-radius: 15px;
+        white-space: nowrap;
+        padding: 8px 16px;
+        font-size: 0.75em;
+        flex-shrink: 0;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.1);
     }
-    
+
     section {
-        padding: 20px 15px;
-        margin-bottom: 15px;
+        padding: 30px 15px;
+        margin: 20px 10px;
+    }
+
+    section h2 {
+        font-size: 1.5em;
+        margin-bottom: 25px;
+    }
+
+    .cards-container {
+        grid-template-columns: 1fr;
+        gap: 20px;
     }
 
     .card {
         padding: 20px;
     }
 
-    .section-cards {
+    .title-card {
+        padding: 25px 15px;
+    }
+
+    .title-card h2 {
+        font-size: 1.6em;
+    }
+
+    /* Transformación de Tabla a Tarjetas */
+    #softwareTable, 
+    #softwareTable tbody, 
+    #softwareTable tr, 
+    #softwareTable td {
+        display: block;
+        width: 100%;
+    }
+
+    #softwareTable thead {
+        display: none;
+    }
+
+    #softwareTable tr:not(.details-row) {
+        margin-bottom: 20px;
+        border: 1px solid #EEE;
+        border-radius: 12px;
+        padding: 15px;
+        background: white;
+        box-shadow: var(--shadow-sm);
+    }
+
+    #softwareTable td {
+        padding: 10px 0;
+        border: none;
+        display: flex;
+        flex-direction: column;
+    }
+
+    #softwareTable td::before {
+        content: attr(data-label);
+        font-weight: 700;
+        font-size: 0.75em;
+        text-transform: uppercase;
+        color: var(--color-primary-dark);
+        margin-bottom: 4px;
+    }
+
+    #softwareTable td:last-child {
+        border-bottom: none;
+    }
+
+    .expanded-details {
+        margin: 0;
+        padding: 15px;
+    }
+
+    .details-grid {
         grid-template-columns: 1fr;
-        gap: 20px;
+        gap: 15px;
     }
 
-    #softwareTable {
-        font-size: 0.9em;
-    }
-
-    #softwareTable th, #softwareTable td {
-        padding: 10px;
-    }
-
-    /* Responsive para sección de tiempo limitado */
+    /* Ajustes para sección de tiempo limitado */
     .limited-time-section {
         padding: 40px 15px;
     }
 
-    .limited-time-banner h2 {
-        font-size: 1.8em;
-    }
-
-    .timer-animation {
-        font-size: 2.5em;
-    }
-
     .limited-offers-grid {
         grid-template-columns: 1fr;
-        gap: 20px;
     }
 
     .limited-offer-card {
-        padding: 20px;
+        padding: 25px;
     }
 
     .urgency-badge {
-        font-size: 0.7em;
-        padding: 6px 12px;
+        top: 15px;
         right: 15px;
     }
 
-    .offer-icon {
-        font-size: 2.5em;
-    }
-
-    .limited-offer-card h3 {
-        font-size: 1.2em;
-    }
-
-    .limited-time-footer {
-        padding: 20px;
-        margin-top: 30px;
-    }
-
-    /* Responsive para sección de beneficios adicionales */
-    .jetbrains-list li,
-    .tableau-features li {
-        padding: 8px;
-        font-size: 0.9em;
-    }
-
-    /* Transformar la tabla en tarjetas apiladas en pantallas pequeñas para evitar scroll */
-    @media (max-width: 768px) {
-        #softwareTable {
-            border: 0;
-        }
-
-        #softwareTable thead {
-            display: none; /* ocultar cabecera */
-        }
-
-        #softwareTable, #softwareTable tbody, #softwareTable tr, #softwareTable td {
-            display: block;
-            width: 100%;
-        }
-
-        #softwareTable tr {
-            margin-bottom: 15px;
-            background: rgba(255,255,255,0.95);
-            padding: 12px;
-            border-radius: 12px;
-            box-shadow: 0 6px 20px rgba(0,0,0,0.06);
-        }
-
-        #softwareTable td {
-            /* mostrar el label antes del contenido */
-            position: relative;
-            padding-left: 50%;
-            text-align: left;
-        }
-
-        /* Excepción: las filas de detalles deben usar ancho completo sin el padding-left de etiqueta */
-        #softwareTable tr.details-row td {
-            padding-left: 12px; /* padding normal para contenido amplio */
-        }
-
-        #softwareTable tr.details-row td:before {
-            display: none; /* ocultar etiquetas pseudo-generadas en la fila de detalles */
-        }
-
-        #softwareTable td:before {
-            position: absolute;
-            left: 12px;
-            top: 12px;
-            width: 45%;
-            white-space: nowrap;
-            font-weight: 700;
-            color: var(--color-dark);
-        }
-
-        /* Etiquetas para cada columna */
-        #softwareTable td:nth-of-type(1):before { content: "Software"; }
-        #softwareTable td:nth-of-type(2):before { content: "Área / CU"; }
-        #softwareTable td:nth-of-type(3):before { content: "Licencia"; }
-        #softwareTable td:nth-of-type(4):before { content: "Instrucciones"; }
-
-        /* Ajustes para botones dentro de celdas */
-        .software-row .expand-button {
-            display: inline-block;
-            width: auto;
-            margin-top: 8px;
-        }
-    }
-
-    .jetbrains-access,
-    .tableau-access {
-        padding: 15px;
-    }
-
-    .tableau-ideal {
-        grid-template-columns: 1fr;
+    footer {
+        padding: 40px 20px;
     }
 }

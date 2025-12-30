@@ -7,6 +7,9 @@
     <meta http-equiv="Expires" content="0">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Software UDG: Licencias y Beneficios Educativos</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
     <link rel="icon" type="image/png" href="assets/ICONO.png">
     <link rel="apple-touch-icon" href="assets/ICONO.png">
     <link rel="stylesheet" href="styles.css">
@@ -14,9 +17,6 @@
 <body>
 
     <header class="header">
-    <img src="./assets/GB.png" alt="Logo GB" class="brand-logo" width="100" height="100">
-    <img src="./assets/GD.png" alt="Logo GD" class="brand-logo" width="100" height="75">
-    <img src="./assets/GI.png" alt="Logo GI" class="brand-logo" width="100" height="75">
         <h1>Licencias de Software y Beneficios Educativos UDG 🎓</h1>
         <p>Tu guía centralizada para acceder a herramientas profesionales gratuitas como estudiante o personal de la Universidad de Guadalajara.</p>
     </header>
@@ -61,56 +61,6 @@
         </div>
     </section>
 
-    <!-- Sección de Suscripción a la lista de difusión -->
-    <section id="suscripcion" class="section-subscribe">
-        <div class="container">
-            <h2>Únete a nuestra lista de difusión</h2>
-            <p>Recibe noticias y beneficios directamente en tu correo institucional.</p>
-              <div class="subscribe-grid">
-                <div class="subscribe-decor"> <!-- cuadrado gigante decorativo -->
-                    <div class="big-square">
-                        <div class="big-text">Beneficios UDG</div>
-                    </div>
-                    <!-- Decorativo compacto para móviles: una placa horizontal pequeña -->
-                    <div class="compact-decor" aria-hidden="true">
-                        <div class="compact-text">Beneficios UDG • Suscríbete</div>
-                    </div>
-                </div>
-
-                <form id="subscribeForm" action="https://script.google.com/macros/s/AKfycbwNE7eomL2tDZqEWcJ5lI3UuEcMs2Hb9h2ZeolvU5LhEevMV0k2_2O9xUFhOtp0FP7e/exec" method="post" target="iframeSub" novalidate>
-                <label for="email">Correo institucional</label>
-                <div class="subscribe-form-wrapper">
-                    <input id="email" name="email" type="email" placeholder="tu@alumnos.udg.mx" required aria-label="Correo institucional" pattern="^[^\s@]+@alumnos\.udg\.mx$" title="Usa tu correo institucional terminado en @alumnos.udg.mx">
-
-                    <button type="submit" class="button primary" aria-live="polite">
-                        <span class="btn-text">Suscribirme</span>
-                        <span class="btn-spinner" aria-hidden="true"></span>
-                    </button>
-                </div>
-
-                <!-- honeypot oculto para bots -->
-                <div style="position:absolute; left:-9999px; top:auto; width:1px; height:1px; overflow:hidden;">
-                    <label>Si eres humano deja vacío:</label>
-                    <input name="hp" type="text" tabindex="-1" autocomplete="off">
-                </div>
-
-                <div class="checkbox">
-                    <input id="optin" name="optin" type="checkbox" required>
-                    <label for="optin">Acepto recibir correos informativos y ofertas</label>
-                </div>
-
-                <input type="hidden" name="source" value="github-pages">
-
-                <div id="subscribeMsg" class="subscribe-msg" aria-live="polite">
-                    <span class="msg-icon" aria-hidden="true"></span>
-                    <span class="msg-text">&nbsp;</span>
-                </div>
-            </form>
-
-            <iframe name="iframeSub" id="iframeSub" style="display:none;"></iframe>
-        </div>
-    </section>
-
     <!-- Sección de Beneficios por Tiempo Limitado -->
     <section id="tiempo-limitado" class="limited-time-section">
         <div class="limited-time-banner">
@@ -135,17 +85,15 @@
 
             <div class="limited-offer-card moderate">
                 <div class="urgency-badge">Nuevo</div>
-                <div class="offer-icon">🤖</div>
-                <h3>Gemini Pro - Acceso Anual</h3>
-                <p class="offer-description">Plataforma de IA avanzada de Google para proyectos de investigación y desarrollo.</p>
+                <div class="offer-icon">🚆</div>
+                <h3>Viajes y Transporte (Vacaciones de Invierno)</h3>
+                <p class="offer-description">Por disposición oficial de la SICT, durante el periodo vacacional, los estudiantes tienen descuentos significativos</p>
                 <div class="offer-details">
-                    <div class="benefit-text">✅ Acceso gratuito por 1 año</div>
-                    <div class="benefit-text">✅ API para desarrolladores</div>
-                    <div class="benefit-text">✅ Integración con Google Workspace</div>
-                    <div class="expiry-date">Válido hasta: 3 de Noviembre 2025</div>
+                    <div class="benefit-text">✅ Autobuses (ETN, ADO, Primera Plus, etc.): 50% de descuento en boletos.</div>
+                    <div class="benefit-text">✅ Requisito: Presentar credencial escolar vigente</div>
+                    <div class="expiry-date">Válido del 22 de diciembre de 2025 al 6 de enero de 2026</div>
                 </div>
-                <a href="https://gemini.google/students/?gl=MX&hl=es-419" class="button secondary">Activar Licencia</a>
-            </div>
+                </div>
 
             <div class="limited-offer-card standard">
                 <div class="urgency-badge">Renovación automática</div>
@@ -159,11 +107,6 @@
                 </div>
                 <a href="https://unity.com/es/products/unity-student" class="button secondary">Registrarse</a>
             </div>
-        </div>
-
-        <div class="limited-time-footer">
-            <p>💡 <strong>Consejo:</strong> Activa las notificaciones para recibir alertas sobre nuevos beneficios temporales.</p>
-            <button class="notification-button">🔔 Activar Notificaciones</button>
         </div>
     </section>
 
@@ -182,10 +125,10 @@
             </thead>
             <tbody>
                 <tr data-carrera="Ingeniería" class="software-row">
-                    <td><strong>AutoCAD™ / Revit (Autodesk)</strong></td>
-                    <td>CUCEI, CUAAD</td>
-                    <td>Licencia Educativa Gratuita</td>
-                    <td>
+                    <td data-label="Software"><strong>AutoCAD™ / Revit (Autodesk)</strong></td>
+                    <td data-label="Área / CU">CUCEI, CUAAD</td>
+                    <td data-label="Licencia">Licencia Educativa Gratuita</td>
+                    <td data-label="Instrucciones">
                         <button class="expand-button" data-software="AutoCAD" onclick="toggleDetails('AutoCAD', this)">▼ Ver Detalles</button>
                     </td>
                 </tr>
@@ -240,10 +183,10 @@
                     </td>
                 </tr>
                 <tr data-carrera="Ingeniería" class="software-row">
-                    <td><strong>SolidWorks™</strong></td>
-                    <td>CUCEI</td>
-                    <td>Licencia Institucional</td>
-                    <td>
+                    <td data-label="Software"><strong>SolidWorks™</strong></td>
+                    <td data-label="Área / CU">CUCEI</td>
+                    <td data-label="Licencia">Licencia Institucional</td>
+                    <td data-label="Instrucciones">
                         <button class="expand-button" data-software="SolidWorks" onclick="toggleDetails('SolidWorks', this)">▼ Ver Detalles</button>
                     </td>
                 </tr>
@@ -306,10 +249,10 @@
                 </tr>
                 
                 <tr data-carrera="Matemáticas" class="software-row">
-                    <td><strong>MATLAB</strong></td>
-                    <td>CUCEI, CUCSH</td>
-                    <td>Licencia Institucional</td>
-                    <td>
+                    <td data-label="Software"><strong>MATLAB</strong></td>
+                    <td data-label="Área / CU">CUCEI, CUCSH</td>
+                    <td data-label="Licencia">Licencia Institucional</td>
+                    <td data-label="Instrucciones">
                         <button class="expand-button" data-software="MATLAB" onclick="toggleDetails('MATLAB', this)">▼ Ver Detalles</button>
                     </td>
                 </tr>
@@ -382,10 +325,10 @@
                 </tr>
                 
                 <tr data-carrera="Estadística" class="software-row">
-                    <td><strong>StatGraphics™</strong></td>
-                    <td>CUCEI, CUCEA</td>
-                    <td>Licencia Educativa</td>
-                    <td>
+                    <td data-label="Software"><strong>StatGraphics</strong></td>
+                    <td data-label="Área / CU">CUCEI, CUCEA</td>
+                    <td data-label="Licencia">Licencia Académica</td>
+                    <td data-label="Instrucciones">
                         <button class="expand-button" data-software="StatGraphics" onclick="toggleDetails('StatGraphics', this)">▼ Ver Detalles</button>
                     </td>
                 </tr>
@@ -453,10 +396,10 @@
                 </tr>
 
                 <tr data-carrera="Desarrollo" class="software-row">
-                    <td><strong>JetBrains IDE Suite</strong></td>
-                    <td>Todas las carreras</td>
-                    <td>Licencia Educativa Gratuita</td>
-                    <td>
+                    <td data-label="Software"><strong>JetBrains IDE Suite</strong></td>
+                    <td data-label="Área / CU">Todas las carreras</td>
+                    <td data-label="Licencia">Licencia Educativa Gratuita</td>
+                    <td data-label="Instrucciones">
                         <button class="expand-button" data-software="JetBrains" onclick="toggleDetails('JetBrains', this)">▼ Ver Detalles</button>
                     </td>
                 </tr>
@@ -511,10 +454,10 @@
                 </tr>
 
                 <tr data-carrera="Visualización" class="software-row">
-                    <td><strong>Tableau Desktop</strong></td>
-                    <td>CUCEA, CUCEI, CUCSH</td>
-                    <td>Licencia Educativa Gratuita</td>
-                    <td>
+                    <td data-label="Software"><strong>Tableau Desktop</strong></td>
+                    <td data-label="Área / CU">CUCEA, CUCEI, CUCSH</td>
+                    <td data-label="Licencia">Licencia Educativa Gratuita</td>
+                    <td data-label="Instrucciones">
                         <button class="expand-button" data-software="Tableau" onclick="toggleDetails('Tableau', this)">▼ Ver Detalles</button>
                     </td>
                 </tr>
@@ -711,7 +654,7 @@
 
     <section id="faq" class="section-faq">
         <h2>❓ Preguntas Frecuentes</h2>
-        <h3>Puedes enviarnos un correo electronico a ayuda@diferente.email ante cualquier duda</h3>
+        <p class="faq-contact">¿Tienes dudas? Escríbenos a <a href="mailto:ayuda@diferente.email">ayuda@diferente.email</a></p>
         <details>
             <summary>¿Cómo obtengo mi correo institucional UDG?</summary>
             <p>Se genera automáticamente al obtener tu código de estudiante (SIIAU). Dentro de SIIAU apareceran dos apartados, Correo Google y Correo Office 365, en ambos apareceran tu correo y tu contraseña temporal que debe ser cambiada al iniciar sesión.</p>
